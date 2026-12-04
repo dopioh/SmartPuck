@@ -25,7 +25,21 @@ typedef enum {
     NB_MOVE
 } Move;
 
+typedef enum {
+    SENSOR_UP,
+    SENSOR_DOWN,
+    SENSOR_LEFT,
+    SENSOR_RIGHT,
+
+    SENSOR_FEED_Y,
+    SENSOR_FEED_X,
+
+    NB_SENSORS
+} Sensors;
+
 SmartPuck smartpuck_spawn(World* w);
 void smartpuck_want_move(World* w, SmartPuck* p, Move m);
+void wanted_position(int* wanted_posY, int* wanted_posX, Move dir);
+void read_sensors(const World* w, const SmartPuck* p, double sensors[NB_SENSORS]);
 
 #endif
