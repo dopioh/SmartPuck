@@ -1,9 +1,9 @@
 #ifndef SMARTPUCK_H
 #define SMARTPUCK_H
 
-#define MAX_ENERGY 40
 #define START_ENERGY 30
 #define REWARD_FEED 15
+#define MAX_ENERGY 50
 #define MAX_STEP 100
 
 #include "world.h"
