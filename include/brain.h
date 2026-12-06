@@ -5,6 +5,9 @@
 
 #define NB_HIDDEN_NEURON 8
 
+#define MUTATION_RATE 0.1
+#define MUTATION_STRENGTH 0.3
+
 typedef struct {
     double w_hidden[NB_HIDDEN_NEURON][NB_SENSORS];
     double w_output[NB_MOVE][NB_HIDDEN_NEURON];
@@ -14,5 +17,5 @@ typedef struct {
 
 Brain brain_random(void);
 Move brain_think(const Brain* b, const double sensors[NB_SENSORS]); // todo verif si faut mettre des const autre part
-
+void brain_mutation(Brain* b);
 #endif

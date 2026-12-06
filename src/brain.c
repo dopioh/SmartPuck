@@ -3,6 +3,7 @@
 #include "brain.h"
 #include "smartpuck.h"
 
+
 static double random_weight(void) {
     double r = (double) rand() / RAND_MAX;
     return r * 2 - 1; // [0, 1] -> [-1, 1]
@@ -66,4 +67,35 @@ Move brain_think(const Brain* b, const double sensors[NB_SENSORS]) {
         }
     }
     return dir;
+}
+
+static void mutation(double* w) {
+    double r = (double) rand() / RAND_MAX;
+    if (r <= MUTATION_RATE) {
+        *w += random_weight() * MUTATION_STRENGTH; // [-1, 1] -> [-0.3, 0.3]
+    }
+}
+
+void brain_mutation(Brain* b) {
+    // fill hidden
+    for (int i = 0; i < NB_HIDDEN_NEURON; i++) {
+        for (int j = 0; j < NB_SENSORS; j++) {
+            mutation(&b->w_hidden[i][j]);
+        }
+    }
+
+    // fill output
+    for (int i = 0; i < NB_MOVE; i++) {
+        for (int j = 0; j < NB_HIDDEN_NEURON; j++) {
+            mutation(&b->w_output[i][j]);
+        }
+    }
+
+    // fill biais
+    for (int i = 0; i < NB_HIDDEN_NEURON; i++) {
+        mutation(&b->biais_hidden[i]);
+    }
+    for (int i = 0; i < NB_MOVE; i++) {
+        mutation(&b->biais_output[i]);
+    }
 }
