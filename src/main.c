@@ -7,6 +7,7 @@
 #include "world.h"
 #include "smartpuck.h"
 #include "brain.h"
+#include "render_brain.h"
 
 #define NB_LIVES 10
 #define BOOST_FEED MAX_STEP // pas de +1 car on fait forcement 1 pas avant de manger (impossible de spawn sur un feed)
@@ -14,7 +15,7 @@
 
 #define POP_SIZE 100
 #define NB_ELITE 10
-#define NB_GEN 100
+#define NB_GEN 500
 
 /* BOOST_FEED vaut MAX_STEP et BOOST_STEP vaut 1 car on favorise les puck qui mangent a ceux qui marchent
  * on choisit que "1 feed 1 pas" est plus intelligent que "0 feed MAX_STEP pas"
@@ -38,7 +39,7 @@ double evaluation(const SmartPuck* p) {
 
 Sample episode(const Brain* b, int demo) {
     double total_fitness = 0;
-    for (int i = 0; i < NB_LIVES; i++) {
+    for (int i = 0; i < NB_LIVES && !(demo && brain_window_should_close()); i++) {
         World w = init_world();
         SmartPuck p = smartpuck_spawn(&w);
         double sensors[NB_SENSORS];
@@ -46,8 +47,12 @@ Sample episode(const Brain* b, int demo) {
 
         int max_step_custom = MAX_STEP;
         if (demo) {max_step_custom = 5000;}
-        while (p.dead != 1 && p.nstep < max_step_custom) {
-            Move dir = brain_think(b, sensors);
+        while (p.dead != 1 && p.nstep < max_step_custom && !(demo && brain_window_should_close())) {
+            BrainNeuronValues bnv = {0};
+            Move dir = brain_think(b, &bnv, sensors);
+            if (demo) {
+                draw_brain(b, &bnv, sensors);
+            }
             smartpuck_want_move(&w, &p, dir);
             read_sensors(&w, &p, sensors);
             if (demo) {
@@ -115,22 +120,7 @@ int main(void) {
         dashboard(i, population);
     }
 
-    usleep(150000);
+    brain_window();
     episode(&population[0].b, 1);
-
-    // Sample sample_max_fitness = {brain_random(), 0};
-    // double average = 0;
-    // for (int i = 0; i < 1000; i++) {
-    //     Brain b = brain_random();
-    //     Sample s = episode(&b, 0);
-    //     printf("fitness n%d -> %.2f\n", i, s.fitness);
-    //     if (s.fitness > sample_max_fitness.fitness) {
-    //         sample_max_fitness.b = s.b;
-    //         sample_max_fitness.fitness = s.fitness;
-    //     }
-    //     average+=s.fitness;
-    // }
-    // printf("max fitness du pool: %.2f\naverage fitness du pool: %.2f\n", sample_max_fitness.fitness, average/1000);
-    // usleep(1500000);
-    // //episode(sample_max_fitness.b, 1);
+    brain_window_close();
 }

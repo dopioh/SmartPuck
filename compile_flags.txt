@@ -2,3 +2,4 @@
 -std=c11
 -Wall
 -Wextra
+-I/opt/homebrew/include

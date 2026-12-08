@@ -15,7 +15,12 @@ typedef struct {
     double biais_output[NB_MOVE];
 } Brain;
 
+typedef struct {
+    double hidden_neuron_value[NB_HIDDEN_NEURON];
+    double output_neuron_value[NB_MOVE];
+} BrainNeuronValues;
+
 Brain brain_random(void);
-Move brain_think(const Brain* b, const double sensors[NB_SENSORS]); // todo verif si faut mettre des const autre part
+Move brain_think(const Brain* b, BrainNeuronValues* bnv, const double sensors[NB_SENSORS]); // todo verif si faut mettre des const autre part
 void brain_mutation(Brain* b);
 #endif

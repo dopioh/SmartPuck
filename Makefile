@@ -1,5 +1,6 @@
 CC      = cc
-CFLAGS  = -Wall -Wextra -std=c11 -g -MMD -MP -Iinclude
+CFLAGS  = -Wall -Wextra -std=c11 -g -O2 -MMD -MP -Iinclude $(shell pkg-config --cflags raylib)
+LDLIBS  = $(shell pkg-config --libs raylib)
 
 SRC_DIR   = src
 BUILD_DIR = build
@@ -14,7 +15,7 @@ DEP     = $(OBJ:.o=.d)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $@
+	$(CC) $(OBJ) -o $@ $(LDLIBS)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@

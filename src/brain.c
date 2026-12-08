@@ -36,36 +36,35 @@ Brain brain_random(void) {
     return b;
 }
 
-Move brain_think(const Brain* b, const double sensors[NB_SENSORS]) {
-    double hidden_neuron_value[NB_HIDDEN_NEURON];
-    double output_neuron_value[NB_MOVE];
 
+Move brain_think(const Brain* b, BrainNeuronValues* bnv, const double sensors[NB_SENSORS]) {
     // calcul hidden neuron value
     for (int i = 0; i < NB_HIDDEN_NEURON; i++) {
         double value = b->biais_hidden[i];
         for (int j = 0; j < NB_SENSORS; j++) {
             value += b->w_hidden[i][j] * sensors[j];
         }
-        hidden_neuron_value[i] = tanh(value);
+        bnv->hidden_neuron_value[i] = tanh(value);
     }
 
     // calcul output neuron value
     for (int i = 0; i < NB_MOVE; i++) {
         double value = b->biais_output[i];
         for (int j = 0; j < NB_HIDDEN_NEURON; j++) {
-            value += b->w_output[i][j] * hidden_neuron_value[j];
+            value += b->w_output[i][j] * bnv->hidden_neuron_value[j];
         }
-        output_neuron_value[i] = value;
+        bnv->output_neuron_value[i] = value;
     }
 
-    double max_out_neuron_value = output_neuron_value[0];
+    double max_out_neuron_value = bnv->output_neuron_value[0];
     Move dir = 0;
     for (Move i = 0; i < NB_MOVE; i++) {
-        if (max_out_neuron_value < output_neuron_value[i]) {
-            max_out_neuron_value = output_neuron_value[i];
+        if (max_out_neuron_value < bnv->output_neuron_value[i]) {
+            max_out_neuron_value = bnv->output_neuron_value[i];
             dir = i;
         }
     }
+
     return dir;
 }
 
