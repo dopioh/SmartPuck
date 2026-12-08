@@ -5,6 +5,9 @@
 My first AI agent written in C, from scratch.
 
 SmartPuck is an agent living on a 2D grid, controlled by a small neural network. She has an energy budget that decreases with each step. Food replenishes energy, and traps cause instant death. The objective is to maximize food collected before energy is depleted.
+
+<br clear="right">
+
 <p>
   <img src="assets/brain.png" alt="Live view of SmartPuck's neural network" width="700">
   <br>
