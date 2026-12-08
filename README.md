@@ -1,17 +1,12 @@
 # SmartPuck
 
-<table>
-<tr>
-<td>
+<img src="assets/smartpuck.png" alt="SmartPuck" align="right" width="180">
 
 My first AI agent written in C, from scratch.
 
 SmartPuck is an agent living on a 2D grid, controlled by a small neural network. She has an energy budget that decreases with each step. Food replenishes energy, and traps cause instant death. The objective is to maximize food collected before energy is depleted.
 
-</td>
-<td width="180"><img src="assets/smartpuck.png" alt="SmartPuck" width="180"></td>
-</tr>
-</table>
+She is trained with **machine learning**, through **neuroevolution**: A whole population of random brains is tested, the best ones are kept and slightly mutated, and generation after generation, the brains get better at surviving.
 
 <p>
   <img src="assets/brain.png" alt="Live view of SmartPuck's neural network" width="700">
